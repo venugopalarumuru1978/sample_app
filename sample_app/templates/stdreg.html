@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Register Page</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-danger-subtle">
+    <div class="container-fluid">        
+        <nav class="navbar navbar-expand-lg bg-info">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#">ABC Company</a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/home/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login/">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reg/">Std Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact/">View All Students</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          Employee Info
+                        </a>
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="#">Biodata</a></li>
+                          <li><a class="dropdown-item" href="#">Salaries</a></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                      </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                  </form>        
+              </div>
+            </div>
+        </nav>
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 style="text-align: center;">Cricketer Registration</h3>
+            </div>
+        </div>
+        <hr />
+        <div class="card">
+            <div class="card-header bg-success" style="color:whitesmoke;font-weight: bold;">
+                <b>Student Registration</b>
+            </div>
+            <div class="card-body">
+                <form name="frmReg" method="POST" action="/reg/">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-lg-1"></div>
+                        <div class="col-lg-2">
+                            <label>Cricketer Number </label><br />
+                            <input type="text"  name="txtCrNo" class="form-control" required />        
+                        </div>
+                        <div class="col-lg-2">
+                            <label>Cricketer Name </label><br />
+                            <input type="text"  name="txtCrName" class="form-control" required />        
+                        </div>
+                        <div class="col-lg-2">
+                            <label>No of Runs </label><br />
+                            <input type="text"  name="txtRuns" class="form-control" required />
+                        </div>
+                        <div class="col-lg-2">
+                            <label>Cricket Type </label><br />
+                            <select name="ddlCric" class="form-select">
+                                <option value="T20">T20</option>
+                                <option value="Oneday">Oneday</option>
+                                <option value="Test">Test</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2">
+                            <br />
+                            <input type="submit"  value="Register Cricketer" class="btn btn-success" />
+                        </div>
+                        <div class="col-lg-1"></div>
+                    </div>
+                </form>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <h3 style="text-align: center;color:green">{{msg}}</h3>
+                    </div>
+                </div>        
+            </div>
+        </div>
+    </div>
+</body>
+</html>
